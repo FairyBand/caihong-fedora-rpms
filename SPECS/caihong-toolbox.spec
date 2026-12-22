@@ -1,7 +1,7 @@
 %global commit 8ff9b1dd9c3ef19d7d3dbf18e652a355fe870a31
 Name: caihong-toolbox
 Version: 0.1.0
-Release: 100.caihong%{?dist}
+Release: 101.caihong%{?dist}
 Summary: OnePlus Pad Pro upstream hardware management toolbox
 # No explicit license declaration in this upstream snapshot.
 License: LicenseRef-Caihong-Toolbox
@@ -28,7 +28,10 @@ Upstream Qt hardware management, diagnostics, pen and charging controls.
 make DESTDIR=%{buildroot} install
 
 %check
-make check
+# pytest 9 requires the basetemp parent to exist; give upstream make a
+# writable build directory scoped to the unpacked RPM source tree.
+mkdir -p "$PWD/.rpm-tests"
+make check BUILD_DIR="$PWD/.rpm-tests"
 
 %files
 %{_bindir}/caihong-toolbox
