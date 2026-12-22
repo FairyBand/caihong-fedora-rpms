@@ -26,7 +26,11 @@ enabled=1
 gpgcheck=0
 priority=10
 REPO
+failed=()
 for name in caihong-qbootctl caihong-kernel-updater caihong-kernel-payload caihong-device-support caihong-audio caihong-firmware caihong-ssc caihong-npu power-profiles-daemon-caihong libcamera-caihong plasma-camera-caihong qcom-va-driver kde-osk caihong-adbd caihong-toolbox; do
+    (
+    set -Eeuo pipefail
+    echo "=== Building $name ==="
     top=$work/$name
     mkdir -p "$top"/{SOURCES,SPECS,BUILD,BUILDROOT,RPMS,SRPMS}
     cp "$repo/SOURCES/"* "$top/SOURCES/"
@@ -45,7 +49,20 @@ for name in caihong-qbootctl caihong-kernel-updater caihong-kernel-payload caiho
     createrepo_c --update "$output"
     dnf clean metadata
     rm -rf "$top"
+    ) &
+    # Wait outside the build subshell so its errexit stays active; continue
+    # independent specs and report every failed package at the end.
+    if wait $!; then
+        echo "=== Built $name ==="
+    else
+        failed+=("$name")
+        echo "::error::RPM build failed: $name" >&2
+    fi
 done
+if (( ${#failed[@]} )); then
+    printf 'Failed preview RPMs: %s\n' "${failed[*]}" >&2
+    exit 1
+fi
 
 # Optional separate Droidloom RPM build. Keep it out of baseline rootfs until
 # Android boot and hardware rendering have been validated on Caihong.

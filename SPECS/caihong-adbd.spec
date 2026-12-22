@@ -1,10 +1,12 @@
 %{!?rootfs_commit:%global rootfs_commit b931494f3d2190dc007bd9e92a1a4556570e6261}
 %global __os_install_post %{nil}
+%global debug_package %{nil}
+%global _build_id_links none
 %global __requires_exclude ^lib(base|cutils|log|crypto|ssl|protobuf)\\.so\\.(0|32).*$
 %global __provides_exclude_from ^/usr/lib/caihong-adbd/.*$
 Name: caihong-adbd
 Version: 34.0.5
-Release: 13.caihong%{?dist}
+Release: 14.caihong%{?dist}
 Summary: Optional USB ADB device-mode runtime
 License: Apache-2.0 AND BSD-3-Clause AND MIT
 URL: https://github.com/Osilvfe/caihong-linux-rootfs

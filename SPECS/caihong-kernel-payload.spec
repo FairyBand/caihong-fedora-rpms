@@ -1,3 +1,9 @@
+# The already validated kernel module tree and boot artifacts are opaque
+# build products, not RPM compiler output. Do not generate empty debugsource
+# packages or modify module binaries (including signatures).
+%global debug_package %{nil}
+%global __os_install_post %{nil}
+%global _build_id_links none
 %global payload_name caihong-kernel-payload-%{version}
 
 Name:           caihong-kernel-payload
@@ -8,12 +14,13 @@ Name:           caihong-kernel-payload
 # tree with an old boot image, and two kernels never look like the same package.
 %{!?preview_kernel_version:%global preview_kernel_version 7.3.0_g176d74a46def}
 Version:        %{preview_kernel_version}
-Release:        1.caihong%{?dist}
+Release:        2.caihong%{?dist}
 Summary:        Caihong kernel, DTB, boot images and modules payload
 License:        GPL-2.0-only and Redistributable firmware
 URL:            https://github.com/FairyBand/caihong-linux-rootfs
 Source0:        %{payload_name}.tar.zst
 ExclusiveArch:  aarch64
+BuildRequires:  diffutils
 # No version constraint: the updater is the same for every payload, and pinning
 # its version here would make an unrelated updater rebuild block kernel updates.
 Requires:       caihong-kernel-updater
@@ -50,6 +57,11 @@ install -Dpm 0644 kernel-release %{buildroot}%{_prefix}/lib/linux-caihong/kernel
 cp -a --no-preserve=ownership modules %{buildroot}%{_prefix}/lib/linux-caihong/
 
 %check
+# Confirm RPM staging has not altered the verified binary payload.
+for f in Image caihong.dtb boot-linux.img boot-userdata.img kernel-release; do
+    cmp "$f" "%{buildroot}%{_prefix}/lib/linux-caihong/$f"
+done
+diff -qr modules %{buildroot}%{_prefix}/lib/linux-caihong/modules
 test -s %{buildroot}%{_prefix}/lib/linux-caihong/Image
 test -s %{buildroot}%{_prefix}/lib/linux-caihong/caihong.dtb
 test -s %{buildroot}%{_prefix}/lib/linux-caihong/boot-linux.img
