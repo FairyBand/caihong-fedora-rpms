@@ -9,3 +9,7 @@ disable caihong-hotspot.service
 enable caihong-keyboard.service
 enable caihong-perf-tune.service
 enable caihong-resume.service
+enable caihong-charge.service
+enable caihong-greeter-autosleep.service
+disable caihong-adbd.service
+disable caihong-autocharge.service

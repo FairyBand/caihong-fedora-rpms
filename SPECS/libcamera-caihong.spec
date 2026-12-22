@@ -3,7 +3,7 @@
 Name:           libcamera
 Epoch:          1
 Version:        0.7.2
-Release:        104.caihong%{?dist}
+Release:        105.caihong%{?dist}
 Summary:        Camera support library with OnePlus Pad Pro hardware ISP
 
 License:        LGPL-2.1-or-later
@@ -129,11 +129,11 @@ ipas=none
 isp_backend=qcom-camera-icp-bps
 isp_output=nv12m
 isp_statistics=output-luma-chroma-sampling
-isp_pipeline=raw10-demosaic-white-balance-ccm-nv12m
+isp_pipeline=raw10-demosaic-white-balance-ccm-gamma-nv12m
 color_correction=sensor-profile-ccm
-gamma=deferred-until-pre-gamma-white-balance
+gamma=ratio-preserving-contrast
 module_abi=qcom-camera-icp-bps-matched-build
-isp_validation=front-3264x2448-rear-4208x3120
+isp_validation=upstream-front-3264x2448-rear-4208x3120-binned-1632x1224-2104x1560
 validated_camera_sensors=sc820cs,sc1320cs
 sensor_controls=closed-loop-exposure-gain
 software_isp=disabled

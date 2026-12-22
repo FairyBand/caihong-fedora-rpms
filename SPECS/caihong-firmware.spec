@@ -1,9 +1,9 @@
-%{!?rootfs_commit:%global rootfs_commit 19474c443a50d580bd0ccc99d91c0ae578ae0473}
+%{!?rootfs_commit:%global rootfs_commit b931494f3d2190dc007bd9e92a1a4556570e6261}
 %global rootfs_name caihong-linux-rootfs-%{rootfs_commit}
 
 Name:           caihong-firmware
 Version:        0.1.0
-Release:        106.caihong%{?dist}
+Release:        107.caihong%{?dist}
 Summary:        OnePlus Pad Pro Caihong firmware payloads
 License:        Redistributable, no modification permitted
 URL:            https://github.com/FairyBand/caihong-linux-rootfs
@@ -25,6 +25,7 @@ not claim files owned by Fedora's linux-firmware package.
 install -dpm 0755 %{buildroot}%{_prefix}/lib/firmware/updates
 cp -a --no-preserve=ownership firmware/. \
     %{buildroot}%{_prefix}/lib/firmware/updates/
+rm -f %{buildroot}%{_prefix}/lib/firmware/updates/qcom/sm8650/SM8650-MTP-tplg.bin
 rm -f %{buildroot}%{_prefix}/lib/firmware/updates/SHA256SUMS \
     %{buildroot}%{_prefix}/lib/firmware/updates/SOURCE.md
 rm -f %{buildroot}%{_prefix}/lib/firmware/updates/regulatory.db \

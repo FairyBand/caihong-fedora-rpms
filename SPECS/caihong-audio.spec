@@ -1,9 +1,9 @@
-%{!?rootfs_commit:%global rootfs_commit 19474c443a50d580bd0ccc99d91c0ae578ae0473}
+%{!?rootfs_commit:%global rootfs_commit b931494f3d2190dc007bd9e92a1a4556570e6261}
 %global rootfs_name caihong-linux-rootfs-%{rootfs_commit}
 
 Name:           caihong-audio
 Version:        0.1.0
-Release:        105.caihong%{?dist}
+Release:        106.caihong%{?dist}
 Summary:        Caihong Qualcomm AudioReach topology and UCM data
 License:        Redistributable, no modification permitted
 URL:            https://github.com/FairyBand/caihong-linux-rootfs
@@ -28,7 +28,7 @@ install -Dpm 0644 firmware/qcom/sm8650/SM8650-MTP-tplg.bin \
 install -Dpm 0644 rootfs/caihong/usr/share/alsa/ucm2/Qualcomm/sm8650/Caihong/HiFi.conf \
     %{buildroot}%{_datadir}/alsa/ucm2/Qualcomm/sm8650/Caihong/HiFi.conf
 install -Dpm 0644 rootfs/caihong/usr/share/alsa/ucm2/conf.d/sm8650/SM8650-MTP.conf \
-    %{buildroot}%{_datadir}/alsa/ucm2/conf.d/sm8650/SM8650-MTP.conf
+    %{buildroot}%{_datadir}/caihong/defaults/usr/share/alsa/ucm2/conf.d/sm8650/SM8650-MTP.conf
 
 %check
 test -s %{buildroot}%{_prefix}/lib/firmware/updates/qcom/sm8650/SM8650-MTP-tplg.bin
@@ -38,7 +38,7 @@ test -s %{buildroot}%{_datadir}/alsa/ucm2/Qualcomm/sm8650/Caihong/HiFi.conf
 %license LICENSE
 %{_prefix}/lib/firmware/updates/qcom/sm8650/SM8650-MTP-tplg.bin
 %{_datadir}/alsa/ucm2/Qualcomm/sm8650/Caihong/HiFi.conf
-%{_datadir}/alsa/ucm2/conf.d/sm8650/SM8650-MTP.conf
+%{_datadir}/caihong/defaults/usr/share/alsa/ucm2/conf.d/sm8650/SM8650-MTP.conf
 
 %changelog
 * Sun Nov 01 2026 fairyband <zl3004431@gmail.com> - 0.1.0-104.caihong

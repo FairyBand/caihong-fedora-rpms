@@ -26,13 +26,13 @@ enabled=1
 gpgcheck=0
 priority=10
 REPO
-for name in caihong-qbootctl caihong-kernel-updater caihong-kernel-payload caihong-device-support caihong-audio caihong-firmware caihong-ssc libcamera-caihong qcom-va-driver kde-osk; do
+for name in caihong-qbootctl caihong-kernel-updater caihong-kernel-payload caihong-device-support caihong-audio caihong-firmware caihong-ssc caihong-npu power-profiles-daemon-caihong libcamera-caihong plasma-camera-caihong qcom-va-driver kde-osk caihong-adbd caihong-toolbox; do
     top=$work/$name
     mkdir -p "$top"/{SOURCES,SPECS,BUILD,BUILDROOT,RPMS,SRPMS}
     cp "$repo/SOURCES/"* "$top/SOURCES/"
     cp "$repo/SPECS/$name.spec" "$top/SPECS/"
     case "$name" in
-      caihong-device-support|caihong-audio|caihong-firmware|caihong-ssc) ln "$source_archive" "$top/SOURCES/" ;;
+      caihong-device-support|caihong-audio|caihong-firmware|caihong-ssc|caihong-npu|power-profiles-daemon-caihong|caihong-adbd) ln "$source_archive" "$top/SOURCES/" ;;
       caihong-kernel-payload) cp "$source_root/release/$(cat "$source_root/release/KERNEL_PAYLOAD")" "$top/SOURCES/" ;;
     esac
     spec="$top/SPECS/$name.spec"
