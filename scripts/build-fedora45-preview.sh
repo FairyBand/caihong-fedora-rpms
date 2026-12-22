@@ -26,7 +26,7 @@ enabled=1
 gpgcheck=0
 priority=10
 REPO
-for name in caihong-qbootctl caihong-kernel-updater caihong-kernel-payload caihong-device-support caihong-audio caihong-firmware caihong-ssc libcamera-caihong ffmpeg-caihong obs-studio-plugin-v4l2m2m kde-osk; do
+for name in caihong-qbootctl caihong-kernel-updater caihong-kernel-payload caihong-device-support caihong-audio caihong-firmware caihong-ssc libcamera-caihong qcom-va-driver kde-osk; do
     top=$work/$name
     mkdir -p "$top"/{SOURCES,SPECS,BUILD,BUILDROOT,RPMS,SRPMS}
     cp "$repo/SOURCES/"* "$top/SOURCES/"

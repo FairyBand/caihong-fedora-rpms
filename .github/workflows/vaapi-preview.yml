@@ -1,0 +1,36 @@
+name: Qualcomm VA-API preview RPM
+on:
+  push:
+    branches: [fedora45-kde]
+    paths:
+      - 'SPECS/qcom-va-driver.spec'
+      - '.github/workflows/vaapi-preview.yml'
+permissions:
+  contents: read
+jobs:
+  vaapi:
+    if: github.ref == 'refs/heads/fedora45-kde'
+    runs-on: ubuntu-24.04-arm
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      - name: Install RPM tooling
+        run: dnf -y install git rpm-build rpmdevtools dnf5-plugins
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and test native ARM64 driver
+        run: |
+          test "$(uname -m)" = aarch64
+          topdir="$GITHUB_WORKSPACE/rpm-test"
+          mkdir -p "$topdir"/{SOURCES,SPECS,BUILD,BUILDROOT,RPMS,SRPMS}
+          cp SPECS/qcom-va-driver.spec "$topdir/SPECS/"
+          spec="$topdir/SPECS/qcom-va-driver.spec"
+          spectool -g -C "$topdir/SOURCES" "$spec"
+          dnf -y builddep "$spec"
+          rpmbuild -bb --define "_topdir $topdir" "$spec"
+          rpm -qlp "$topdir"/RPMS/aarch64/qcom-va-driver-*.aarch64.rpm | grep '/usr/lib64/dri/qcom_drv_video.so'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qcom-va-driver-aarch64-preview
+          path: rpm-test/RPMS/aarch64/*.rpm
+          if-no-files-found: error
