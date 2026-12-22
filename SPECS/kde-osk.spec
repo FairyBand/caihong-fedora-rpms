@@ -4,7 +4,7 @@ Release:        1%{?dist}
 Summary:        Fcitx5-compatible Plasma on-screen keyboard preview
 License:        MIT
 URL:            https://github.com/FairyBand/KDE_osk
-%global commit 9a94bf7c1878d0a70bb31cdf41f2e487bb5a5ea9
+%global commit 1406fe867bfa520a24a1d471d2382c1cc8e0dc89
 Source0:        https://github.com/FairyBand/KDE_osk/archive/%{commit}.tar.gz
 
 BuildRequires:  cmake
