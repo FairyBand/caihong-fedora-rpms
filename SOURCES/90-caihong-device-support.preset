@@ -7,3 +7,5 @@ enable caihong-pen-charge.timer
 enable caihong-pen-pair.timer
 disable caihong-hotspot.service
 enable caihong-keyboard.service
+enable caihong-perf-tune.service
+enable caihong-resume.service

@@ -17,24 +17,21 @@ stream header in a buffer of its own.  Hold such a header-only buffer
 back and prepend it to the next packet instead of emitting a packet
 without a picture that consumes a timestamp.
 ---
- libavcodec/v4l2_m2m_enc.c | 272 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 270 insertions(+), 2 deletions(-)
-
 diff --git a/libavcodec/v4l2_m2m_enc.c b/libavcodec/v4l2_m2m_enc.c
-index 93703cc..681e88e 100644
 --- a/libavcodec/v4l2_m2m_enc.c
 +++ b/libavcodec/v4l2_m2m_enc.c
-@@ -26,6 +26,9 @@
+@@ -26,6 +26,10 @@
  #include <search.h>
  #include "encode.h"
  #include "libavcodec/avcodec.h"
 +#include "libavutil/imgutils.h"
++#include "libavutil/internal.h"
 +#include "libavutil/intreadwrite.h"
 +#include "libavutil/mem.h"
  #include "libavutil/pixdesc.h"
  #include "libavutil/pixfmt.h"
  #include "libavutil/opt.h"
-@@ -284,6 +287,116 @@ static int v4l2_send_frame(AVCodecContext *avctx, const AVFrame *frame)
+@@ -284,6 +288,116 @@
      return ff_v4l2_context_enqueue_frame(output, frame);
  }
  
@@ -151,11 +148,14 @@ index 93703cc..681e88e 100644
  static int v4l2_receive_packet(AVCodecContext *avctx, AVPacket *avpkt)
  {
      V4L2m2mContext *s = ((V4L2m2mPriv*)avctx->priv_data)->context;
-@@ -328,10 +441,140 @@ static int v4l2_receive_packet(AVCodecContext *avctx, AVPacket *avpkt)
+@@ -328,10 +442,140 @@
      }
  
  dequeue:
 -    return ff_v4l2_context_dequeue_packet(capture, avpkt);
+-}
+-
+-static av_cold int v4l2_encode_init(AVCodecContext *avctx)
 +    do {
 +        ret = ff_v4l2_context_dequeue_packet(capture, avpkt);
 +        if (ret < 0)
@@ -165,9 +165,8 @@ index 93703cc..681e88e 100644
 +    } while (ret == AVERROR(EAGAIN) && s->draining);
 +
 +    return ret;
- }
- 
--static av_cold int v4l2_encode_init(AVCodecContext *avctx)
++}
++
 +/*
 + * Append the Annex B parameter set NAL units found in an encoded packet to
 + * the extradata buffer.  Returns 1 once a non parameter set NAL unit has been
@@ -294,10 +293,12 @@ index 93703cc..681e88e 100644
  {
      V4L2Context *capture, *output;
      V4L2m2mContext *s;
-@@ -381,6 +624,31 @@ static av_cold int v4l2_encode_init(AVCodecContext *avctx)
-     return v4l2_prepare_encoder(s);
- }
+@@ -379,6 +623,31 @@
+     }
  
+     return v4l2_prepare_encoder(s);
++}
++
 +static av_cold int v4l2_encode_init(AVCodecContext *avctx)
 +{
 +    V4L2m2mPriv *priv = avctx->priv_data;
@@ -321,11 +322,6 @@ index 93703cc..681e88e 100644
 +               "only carry in-band headers\n", av_err2str(ret));
 +
 +    return v4l2_encode_open(avctx);
-+}
-+
+ }
+ 
  static av_cold int v4l2_encode_close(AVCodecContext *avctx)
- {
-     return ff_v4l2_m2m_codec_end(avctx->priv_data);
--- 
-2.56.0
-

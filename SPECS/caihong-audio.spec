@@ -1,9 +1,9 @@
-%global rootfs_commit d034c7869ea6046de97d7779156cc9f0ec35d087
+%{!?rootfs_commit:%global rootfs_commit 3e13bcea8f3a27a416c84f5c3fa2708f58db8ca4}
 %global rootfs_name caihong-linux-rootfs-%{rootfs_commit}
 
 Name:           caihong-audio
 Version:        0.1.0
-Release:        104.caihong%{?dist}
+Release:        105.caihong%{?dist}
 Summary:        Caihong Qualcomm AudioReach topology and UCM data
 License:        Redistributable, no modification permitted
 URL:            https://github.com/FairyBand/caihong-linux-rootfs

@@ -20,7 +20,7 @@ BuildRequires:  pkgconfig(libavutil)
 Requires:       obs-studio%{?_isa}
 # The Caihong ffmpeg rebuild fixes the padded-height frame copy crash and
 # provides the global stream header that OBS outputs need.
-Requires:       libavcodec-free%{?_isa} >= 1:8.1.3
+Requires:       libavcodec-free%{?_isa} >= 1:9.0.3
 
 %description
 Adds "V4L2 M2M H.264 (Hardware)" and "V4L2 M2M HEVC (Hardware)" to the OBS

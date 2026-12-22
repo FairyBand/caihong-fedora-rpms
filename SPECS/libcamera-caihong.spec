@@ -3,7 +3,7 @@
 Name:           libcamera
 Epoch:          1
 Version:        0.7.2
-Release:        103.caihong%{?dist}
+Release:        104.caihong%{?dist}
 Summary:        Camera support library with OnePlus Pad Pro hardware ISP
 
 License:        LGPL-2.1-or-later
@@ -18,7 +18,8 @@ Source4:        99-caihong-libcamera.repo
 # normal libcamera SONAME and RPM provides.  The custom release is higher than
 # Fedora 44's current 0.7.2-2 build.
 Provides:       libcamera-caihong = %{epoch}:%{version}-%{release}
-Obsoletes:      libcamera-ipa < 1:0.7.2-103.caihong
+Obsoletes:      libcamera-ipa < 1:0.7.2-104.caihong
+Obsoletes:      libcamera-ipa-debuginfo < 1:0.7.2-104.caihong
 
 BuildRequires:  gcc-c++
 BuildRequires:  desktop-file-utils

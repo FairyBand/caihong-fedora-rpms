@@ -6,13 +6,14 @@ Name:           caihong-kernel-payload
 # under exactly this name and publishes it on the rolling kernel-payload release
 # tag.  Because the version names the kernel, dnf can never pair a new module
 # tree with an old boot image, and two kernels never look like the same package.
-Version:        7.3.0_gad6d37f6d42a
+%{!?preview_kernel_version:%global preview_kernel_version 7.3.0_g176d74a46def}
+Version:        %{preview_kernel_version}
 Release:        1.caihong%{?dist}
 Summary:        Caihong kernel, DTB, boot images and modules payload
 License:        GPL-2.0-only and Redistributable firmware
 URL:            https://github.com/FairyBand/caihong-linux-rootfs
-Source0:        https://github.com/FairyBand/caihong-linux-rootfs/releases/download/kernel-payload/%{payload_name}.tar.zst
-BuildArch:      noarch
+Source0:        %{payload_name}.tar.zst
+ExclusiveArch:  aarch64
 # No version constraint: the updater is the same for every payload, and pinning
 # its version here would make an unrelated updater rebuild block kernel updates.
 Requires:       caihong-kernel-updater

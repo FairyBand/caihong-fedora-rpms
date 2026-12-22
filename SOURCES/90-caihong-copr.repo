@@ -2,5 +2,5 @@
 # Fedora repositories use the default priority 99; a lower value wins, so a
 # package in this Copr is taken from it even when Fedora ships a newer EVR.
 # Packages that only Fedora provides are unaffected.
-[copr:copr.fedorainfracloud.org:fairyband:caihong]
+[copr:copr.fedorainfracloud.org:fairyband:caihong-fedora45-preview]
 priority=10

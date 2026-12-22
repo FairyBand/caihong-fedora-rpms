@@ -11,7 +11,7 @@ changes are applied on top:
 * Patch100/Patch101 fix the Qualcomm Iris V4L2 M2M encoder.
 * The h264/hevc V4L2 M2M hardware decoders are enabled.
 
-Usage: scripts/sync-ffmpeg.py [--branch f44] [--commit SHA]
+Usage: scripts/sync-ffmpeg.py [--branch f45] [--commit SHA]
 Prints "changed" or "unchanged" on the last line.
 """
 
@@ -190,7 +190,7 @@ def transform_spec(spec, commit, branch, commit_date):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--branch", default="f44")
+    parser.add_argument("--branch", default="f45")
     parser.add_argument("--commit")
     args = parser.parse_args()
     if not re.fullmatch(r"f\d+|rawhide", args.branch):
@@ -206,9 +206,10 @@ def main():
 
     with tempfile.TemporaryDirectory() as work:
         dist = os.path.join(work, "ffmpeg")
-        run("git", "clone", "-q", "-b", args.branch, DIST_GIT, dist)
+        run("git", "clone", "-q", "--depth=1", "-b", args.branch, DIST_GIT, dist)
         if args.commit:
-            run("git", "checkout", "-q", args.commit, cwd=dist)
+            run("git", "fetch", "--depth=1", "origin", args.commit, cwd=dist)
+            run("git", "checkout", "-q", "FETCH_HEAD", cwd=dist)
         commit = run("git", "rev-parse", "HEAD", cwd=dist)
         commit_date = run("git", "log", "-1", "--date=format:%a %b %d %Y",
                           "--format=%cd", cwd=dist)
